@@ -164,7 +164,7 @@ const SH={tr:'Türkçe',mat:'Mat/Geo',fiz:'Fizik',kim:'Kimya',biy:'Biyo',fen:'Fe
 const KEYS=Object.keys(SUB);
 const st8={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let custom=st8.get('cx',[]),view=(location.hash||'#sinif').slice(1),sel=0,nx={subs:[],cnt:{}},flt='all';
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&','<':'<','>':'>','"':'"'}[c]));
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'"'}[c]));
 const col=p=>p<20?'#D64545':p<40?'#E8803A':p<60?'#C9A227':p<80?'#5FAA52':'#2E9D6B';
 const lvl=r=>r>=75?['Kritik','#D64545']:r>=55?['Yüksek','#E8803A']:r>=35?['Orta','#C9A227']:['Düşük','#2E9D6B'];
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),f0=x=>Math.round(x),sg=x=>(x>0?'+':'')+f0(x);
@@ -298,7 +298,7 @@ function ders(){
  const A=all(flt).filter(s=>s.SS>0);
  return KEYS.map(k=>{const v=A.map(s=>({n:s.n,i:s.i,x:s.sl.find(z=>z.k==k)})).filter(z=>z.x).sort((a,b)=>a.x.p-b.x.p);if(!v.length)return'';
   const ss=v.reduce((a,z)=>a+z.x.ss,0),avg=v.reduce((a,z)=>a+z.x.p*z.x.ss,0)/ss;
-  return '<div class="card"><div class="row" style="border:0"><h2 style="margin:0;flex:1">'+SUB[k]+'</h2><b style="color:'+col(avg)+'">'+f0(avg)+'%</b></div><p class="mut">'+v.length+' öğrenci · kritik (<%20): '+v.filter(z=>z.x.p<20).length+' · güçlü (≥%60): '+v.filter(z=>z.x.p>=60).length+'</p>  '+v.slice(0,5).map(z=>'<div class="row"><button class="lk" style="width:110px;text-align:left" data-a="go" data-i="'+z.i+'">'+esc(z.n)+'</button><div class="bar"><i style="width:'+cl(z.x.p,0,100)+'%;background:'+col(z.x.p)+'"></i></div><b>'+f0(z.x.p)+'</b><span class="mut">'+z.x.dg[0]+'</span></div>').join('')+'</div>'}).join('')}
+  return '<div class="card"><div class="row" style="border:0"><h2 style="margin:0;flex:1">'+SUB[k]+'</h2><b style="color:'+col(avg)+'">'+f0(avg)+'%</b></div><p class="mut">'+v.length+' öğrenci · kritik (&lt;%20): '+v.filter(z=>z.x.p<20).length+' · güçlü (≥%60): '+v.filter(z=>z.x.p>=60).length+'</p>  '+v.slice(0,5).map(z=>'<div class="row"><button class="lk" style="width:110px;text-align:left" data-a="go" data-i="'+z.i+'">'+esc(z.n)+'</button><div class="bar"><i style="width:'+cl(z.x.p,0,100)+'%;background:'+col(z.x.p)+'"></i></div><b>'+f0(z.x.p)+'</b><span class="mut">'+z.x.dg[0]+'</span></div>').join('')+'</div>'}).join('')}
 function takip(){
  const ex=exams();
  const rows=ex.map(e=>{const v=S.map((_,i)=>get(i,e.id)).filter(Boolean);const ss=v.reduce((a,r)=>a+r.total.ss,0),n=v.reduce((a,r)=>a+r.total.net,0);return{e,c:v.length,p:ss?n/ss*100:0}});
